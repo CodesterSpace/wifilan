@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Générateur QR Wi-Fi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="card" role="application" aria-label="Générateur QR Wi-Fi">
+
+  <div>
+    <div class="groupe">
+      <div class="titre">
+        <h1>Générateur QR code Wi-Fi</h1>
+      </div>
+      <div class="mode">
+        <ion-icon name="sunny"></ion-icon>
+        <label class="switch">
+          <input class="switch-check" type="checkbox" id="theme-toggle">
+          <span class="switcher"></span>
+        </label>
+        <ion-icon name="moon"></ion-icon>
+      </div>
+    </div>
+    <p class="lead">Scannez ce QR pour vous connecter automatiquement.</p>
+
+    <div class="field">
+      <label for="ssid">Nom du réseau (SSID)</label>
+      <input id="ssid" type="text" placeholder="Ex : MonWifi">
+      <label id="ssid-error" class="error hide" for="ssid-error">Remplisser le SSID</label>
+    </div>
+
+    <div class="field">
+      <label for="encryption">Type de sécurité</label>
+      <select id="encryption">
+        <option value="WPA">WPA / WPA2 / WPA3</option>
+        <option value="nopass">Aucun (ouvert)</option>
+        <option value="WEP">WEP</option>
+      </select>
+    </div>
+
+    <div class="field" id="passwordField">
+      <div class="pass-toggle">
+        <div class="pass">
+          <input id="password" type="password" placeholder="Mot de passe">
+          <!-- <label for="password">Mot de passe</label> -->
+          <label id="password-error" class="error hide" for="password-error">Remplisser le MDP</label>
+        </div>
+        <div class="toggle">
+          <input id="togglePassword" class="password" type="checkbox">
+          <label id="ToggleLabel" for="togglePassword">Afficher</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><input id="hidden" type="checkbox"> Réseau caché</label>
+    </div>
+
+    <div class="color-picker">
+      <div class="qr-color">
+        <label for="qrColor">Couleur du QR</label><br>
+        <input type="color" id="qrColor" value="#000000">
+      </div>
+
+      <div class="bg-color">
+        <label for="bgColor">Couleur de fond</label><br>
+        <input type="color" id="bgColor" value="#ffffff">
+      </div>
+    </div>
+
+
+
+
+    <div class="actions">
+      <button id="generate">Générer</button>
+      <button id="download" class="secondary" disabled>Télécharger PNG</button>
+      <button id="copy" class="secondary" disabled>Copier image</button>
+      <button id="copytxt" class="secondary" disabled>Copier texte</button>
+    </div>
+
+    <!-- <small>
+      Format : WIFI:T:WPA;S:SSID;P:password;H:true;
+    </small> -->
+  </div>
+
+  <div class="preview">
+    <strong class="muted" id="summaryTitle">Aucun QR généré</strong>
+    <div id="qrcodeContainer" class="qrcode-wrap"></div>
+    <div class="muted" id="summary">Remplis le SSID</div>
+  </div>
+
+  <!-- <div class="foot">
+    <div>Fait avec ❤️</div>
+    <div>Compatible Android / iOS</div>
+  </div> -->
+
+</div>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
